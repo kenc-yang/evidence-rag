@@ -1,0 +1,6 @@
+{
+  "name": "evidence-rag", "version": "1.0.0", "private": true, "type": "module",
+  "description": "Local-first Chinese knowledge retrieval with inspectable citations",
+  "scripts": { "start": "node --env-file-if-exists=.env server.mjs", "test": "node --test", "eval": "node eval.mjs" },
+  "engines": { "node": ">=22.19.0" }, "license": "MIT"
+}
