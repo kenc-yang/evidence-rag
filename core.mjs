@@ -54,7 +54,8 @@ export function extractAnswer(question, hits) {
   const answer = citations.slice(0, 3).map(hit => {
     const lines = hit.text.split(/(?<=[。！？\n])/).filter(line => line.trim() && !/^\s*#/.test(line));
     const ranked = lines.map((line, i) => ({ line, i, score: tokens(line).filter(t => query.has(t)).length })).filter(item => item.score > 0).sort((a, b) => b.score - a.score);
-    return `${ranked.slice(0, 2).sort((a, b) => a.i - b.i).map(item => item.line.trim()).join(' ')} [${hit.label}]`;
+    const excerpt = ranked.slice(0, 2).sort((a, b) => a.i - b.i).map(item => item.line.trim()).join(' ') || hit.text.replace(/^\s*#+\s*/gm, '').trim().slice(0, 240);
+    return `${excerpt} [${hit.label}]`;
   }).join('\n\n');
   return { answer, citations, mode: 'extractive' };
 }

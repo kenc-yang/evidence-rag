@@ -7,6 +7,7 @@ test('Chinese bigrams and English normalization', () => assert.deepEqual(tokens(
 test('chunk offsets preserve original text and terminate', () => { const d = { id: 'x', title: 'x', text: '文'.repeat(1400) }; const c = chunkDocument(d); assert.ok(c.length > 1); for (const x of c) assert.equal(x.text, d.text.slice(x.start, x.end)); assert.equal(c.at(-1).end, 1400); assert.throws(() => chunkDocument(d, 10, 10)); });
 test('BM25 retrieves webhook and refuses unknown vocabulary', () => { const c = samples.flatMap(d => chunkDocument(d)); assert.equal(retrieve('Webhook 签名', c)[0].documentId, 'payments'); assert.equal(retrieve('量子纠缠火星', c).length, 0); });
 test('citations must exist in retrieved evidence', () => { assert.equal(validateCitations('答案 [S2]', [{ label: 'S1' }]), false); assert.equal(validateCitations('无来源', [{ label: 'S1' }]), false); assert.equal(validateCitations('答案 [S1]', [{ label: 'S1' }]), true); assert.equal(extractAnswer('x', []).citations.length, 0); });
+test('heading-only evidence produces a readable extract', () => { const hits = retrieve('安装', chunkDocument({ id: 'heading', title: 'heading.md', text: '# 安装' })); assert.equal(extractAnswer('安装', hits).answer, '安装 [S1]'); });
 test('HTTP model path, citation fallback and input rejection', async () => {
   let output = 'Webhook 验签 [S1]'; const server = createApp({ generate: async () => output }); await new Promise(r => server.listen(0, '127.0.0.1', r));
   try {
