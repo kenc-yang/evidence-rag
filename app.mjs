@@ -1,4 +1,4 @@
-import { chunkDocument, retrieve, extractAnswer } from './core.mjs?v=20261207.2';
+import { chunkDocument, retrieve, extractAnswer } from './core.mjs?v=20261207.3';
 import { samples } from './samples.mjs';
 const $ = selector => document.querySelector(selector);
 let docs, result, backend = false;

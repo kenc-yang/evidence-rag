@@ -10,7 +10,8 @@ export function tokens(text) {
 
 export function chunkDocument(doc, maxLength = 420, overlap = 60) {
   if (maxLength <= overlap || overlap < 0) throw new Error('Invalid chunk configuration');
-  const text = String(doc.text).replace(/\r\n/g, '\n').trim();
+  const text = String(doc.text);
+  if (!text.trim()) return [];
   const chunks = [];
   for (let start = 0; start < text.length;) {
     let end = Math.min(start + maxLength, text.length);
